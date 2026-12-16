@@ -2273,6 +2273,7 @@
         #mulDivApp.ext-mode .math-grid .remainder-highlight,
         #mulDivApp.ext-mode .math-grid .staircase-divider,
         #mulDivApp.ext-mode .math-grid .staircase-handle { display: none !important; }
+        #mulDivApp.ext-mode > .mul-start-hint,
         #mulDivApp.ext-mode > .equation-box:not(#extEqBox),
         #mulDivApp.ext-mode > .mastery-panel:not(#extPanel),
         #mulDivApp.ext-mode > .info-panel { display: none !important; }
@@ -2340,6 +2341,7 @@
             </div>
             <button class="info-button small" id="equationInfoButton" aria-label="Show equation help" title="Instructions">i</button>
         </div>
+        <div class="ext-status mul-start-hint" id="mulStartHint" aria-live="polite" hidden></div>
 
         <div class="mastery-panel">
             <div class="quiz-toggle-row">
@@ -9673,7 +9675,12 @@
                 closeBtn.hidden = false;
             };
 
-            const open = (then) => { afterPick = typeof then === 'function' ? then : null; renderTiles(); form.hidden = MG.profiles().length > 0; restoreBox.hidden = true; overlay.classList.add('active'); if (!form.hidden) nameIn.focus(); };
+            const open = (then) => { afterPick = typeof then === 'function' ? then : null; renderTiles();
+                // Coming here from a Quiz button: say why, so the name form isn't a surprise.
+                if (afterPick) document.getElementById('playerSub').textContent = MG.profiles().length === 0
+                    ? 'Quizzes save your stars. Add your name to start.'
+                    : 'Quizzes save your stars. Who is playing?';
+                form.hidden = MG.profiles().length > 0; restoreBox.hidden = true; overlay.classList.add('active'); if (!form.hidden) nameIn.focus(); };
 
             form.addEventListener('submit', e => {
                 e.preventDefault();
@@ -10787,6 +10794,25 @@
         } else {
             startMathGrid();
         }
+
+        // Start-here hint for the × and ÷ screens: shown only while the equation
+        // is still empty (? ? ?), gone as soon as a child taps something.
+        (function () {
+            const hint = document.getElementById('mulStartHint');
+            const eq = document.getElementById('equation');
+            const op = document.getElementById('operatorSymbol');
+            if (!hint || !eq || !op) return;
+            const update = () => {
+                const empty = !/\d/.test(eq.textContent);
+                const dividing = op.textContent.trim() === '÷';
+                hint.textContent = dividing
+                    ? 'Drag the red line to set the divisor, then tap balls to count out the dividend.'
+                    : 'Tap any ball to start, or drag the blue and red lines.';
+                hint.hidden = !empty;
+            };
+            new MutationObserver(update).observe(eq, { childList: true, characterData: true, subtree: true });
+            update();
+        })();
 
         // Add touch device optimization
         document.addEventListener('touchstart', function() {}, {passive: true});
