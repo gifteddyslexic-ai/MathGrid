@@ -1354,6 +1354,9 @@
             margin: 10px 0;
         }
 
+        .popup .help-short ul { margin: 6px 0 6px 1.2em; padding: 0; }
+        .popup .teacher-notes { margin: 10px 0 4px; border-top: 1px solid rgba(0,0,0,0.12); padding-top: 8px; }
+        .popup .teacher-notes > summary { cursor: pointer; font-weight: 700; padding: 6px 0; }
         .popup-close {
             background: #667eea;
             color: white;
@@ -2606,6 +2609,16 @@
     <div class="popup-overlay" id="lnHelpPopup">
         <div class="popup">
             <h3>Lines</h3>
+            <div class="help-short">
+                <p>Tap a ball to split a line into two colours. Blue and red always make 10: see 3, know 7.</p>
+                <ul>
+                    <li><strong>10x</strong>: the same, with columns of ten. See 30, know 70.</li>
+                    <li><strong>Doubles</strong>: pairs of balls. 8 is 4 + 4.</li>
+                    <li><strong>Rectangles</strong>: drag the lines to split the grid into four parts that make 100.</li>
+                </ul>
+                <p>Tap <strong>Quiz</strong> to practise.</p>
+            </div>
+            <details class="teacher-notes"><summary>Teacher notes</summary>
             <p>Each line is the top row of the 10 × 10 grid; the rows below are shaded until you use Lines of 10 or Rectangles.</p>
             <p><strong>1-10 (line of 10):</strong> tap a ball to split the line. Blue on one side, red on the other, always 10 altogether. See 3, know 7.</p>
             <p><strong>10x (lines of 10):</strong> the same split on the whole grid, where every ball of the line becomes a column of ten. Tap any ball: 3 columns of ten and 7 columns of ten make 100. See 30, know 70.</p>
@@ -2614,6 +2627,7 @@
             <p><strong>Doubles:</strong> the top two rows hold a number in pairs, filled column by column, like a 20-frame. Tap a ball to make a number. 8 shows as 4 + 4: double 4 is 8, half of 8 is 4, and 8 is even because every ball has a partner. 7 shows as 3 + 3 + 1, with the extra ball in gold: 7 is odd. The quiz shows a double for a moment, hides the bottom row and asks, for example, "What is double 4?"</p>
             <p><strong>Rectangles:</strong> drag the lines, or tap any ball. Dragging one line splits the grid into two colours; dragging the other makes four rectangles. A line across and a line down split the whole grid into four rectangles that always make 100. Rectangles opposite each other share a colour, and they always end in the same digit. For example, 12 and 42 both end in 2, and 18 and 28 both end in 8. After each split, the equation box shows the two pairs one at a time, lighting up each rectangle as its amount appears: 12 + ? + ? + ? = 100 (the whole split), 12 + 18 = 30 (top), 12 + 28 = 40 (left), 28 + 42 = 70 (bottom) and 42 + 18 = 60 (right), with Next after each. You can split the grid by tapping a ball, or by dragging the lines: one line makes two rectangles, both lines make four. Each time, one rectangle stays in place. Then, with Next between each, it shows 12 + 18 = 30 (top two), 28 + 42 = 70 (bottom two), 30 + 70 = 100 (the two row totals) and 40 + 60 = 100 (the two column totals). Whenever a green sum appears, the rectangles it adds up turn green, ending with all 100 balls green. Two rectangles side by side are whole lines of ten, so their ones make 10 (2 + 8). That is why rectangles of the same colour end the same.</p>
             <p><strong>Hide: Bigger side</strong> covers the larger part of a line, or the largest rectangle, so the child works it out from what they can see. <strong>Hide: Random</strong> covers either side, or any rectangle, so the child can't guess that the hidden part is always the big one. The <strong>Another</strong> button beside the equation makes a new random example. In Rectangles, a hidden rectangle comes with clues, starting with the one beside it (or above or below it): for example 18 + ? = 60. The clues stay hidden until the child taps <strong>Clue</strong> (or the ?): one clue at a time, each replacing the last. It starts with the easiest neighbour, then the other neighbour, then the opposite rectangle, which ends in the same digit. The hidden number is shown once all three clues have been given. The <strong>Quick look quiz</strong> shows everything for a moment, hides one part, and asks how many are hidden. In Rectangles it is a <strong>Clue quiz</strong>: the largest rectangle (or, with Hide: Random, any rectangle) is hidden from the start, and a clue points to one rectangle you can see: the one beside it ("It goes with 28 beside it to make 70") or the one opposite ("It ends in 2, like 12 opposite it").</p>
+            </details>
             <button class="popup-close" onclick="closePopup('lnHelpPopup')">Got it!</button>
         </div>
     </div>
@@ -2780,6 +2794,12 @@
     <div class="popup-overlay" id="asHelpPopup">
         <div class="popup">
             <h3>Adding &amp; Taking Away</h3>
+            <div class="help-short">
+                <p>Tap a number on the grid, then the second number. The green ball is the answer.</p>
+                <p>Pick how to work it out: <strong>Tens &amp; ones</strong>, <strong>Jumps</strong>, <strong>Difference</strong>, or <strong>Best way</strong>, which picks one and tells you why.</p>
+                <p>Tap <strong>Next</strong> to step through each part.</p>
+            </div>
+            <details class="teacher-notes"><summary>Teacher notes</summary>
             <p>Choose each number by its place on the grid, counting from 1: tap it, or press and slide along the grid (the balls light up, and a bubble above your finger shows the number), then let go. For 38 + 25, choose 38, then 25. For 52 − 17, choose 52, then 17.</p>
             <p>When adding, the second number slides in as red balls after the first. When taking away, that many balls are crossed off the end. The green ball is the answer. If the second number is too big (more than 100 altogether, or more than you have), the line under the grid says so and you can choose again.</p>
             <p><strong>Count: Ones</strong> counts on (or back) one ball at a time. <strong>Count: Tens</strong> counts in jumps. With <strong>Jumps: Through ten</strong> it jumps to the next ten first, then in tens, then the ones left over. With <strong>Jumps: Tens first</strong> it keeps the first number whole and adds all the tens in one jump, straight down the grid, then the ones: 38 + 27 is 38 + 20 = 58, then + 2 = 60 and + 5 = 65. With <strong>Jumps: Five and a bit</strong> it jumps the tens, then splits the ones into 5 and a bit: 32 − 7 is 32 − 2 = 30, then 30 − 5 = 25. With <strong>Jumps: Nearest ten</strong> it rounds the second number to its nearest ten, makes one jump of tens, then puts right the few ones, with Next between the steps: 38 + 29 is 38 + 30 = 68, then 68 − 1 = 67; 52 − 19 is 52 − 20 = 32, then 32 + 1 = 33. Balls jumped too far are crossed off, and balls given back get a gold ring.</p>
@@ -2787,6 +2807,7 @@
             <p>The buttons along the bottom of the grid choose how to work it out: <strong>Tens &amp; ones</strong>, <strong>Jumps</strong> (choose the kind of jump below), <strong>Difference</strong> (taking away only) or <strong>Best way</strong>, where the app looks at the numbers, picks a way and says why (for example, 52 − 48: "48 is close to 52, so find the difference"; 64 − 39: "39 is nearly 40"). Adding starts in Tens &amp; ones, and taking away in Jumps (tens first). Each player's choices are remembered.</p>
             <p><strong>Tens and ones</strong> lays the numbers out as rows of ten (with a frame round each) and loose ones, with Next between the steps. Adding 38 + 25: the tens go together (3 tens + 2 tens = 5 tens), then the ones (8 + 5 = 13), then the total: 50 + 13 = 63, where 10 of the ones fill up the next row of ten (it gets a gold frame). The equation box shows the numbers counted in each step. Taking away 52 − 17: there aren't enough ones to take 7, so a ten is broken into 10 ones (4 tens and 12 ones); then 12 − 7 = 5 ones and 4 tens − 1 ten = 3 tens: 35.</p>
             <p>Tap any number in the equation to hide or show it. Tap the <strong>+</strong> or <strong>−</strong> to switch.</p>
+            </details>
             <button class="popup-close" onclick="closePopup('asHelpPopup')">Got it!</button>
         </div>
     </div>
